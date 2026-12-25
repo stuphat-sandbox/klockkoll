@@ -203,7 +203,7 @@ function showMathTask(task, idx, total, placement, answer, quit) {
   let answers = '';
   if (task.kind === 'hop') {
     answers = `<p class="hop-path" id="hop-path">Tryck på en ruta för att hoppa dit!</p>
-      <div class="row"><button class="btn" id="undo" disabled>↩ Ångra</button><button class="btn primary" id="check" disabled>Klar!</button></div>`;
+      <div class="row hop-actions"><button class="btn" id="undo" disabled>↩ Ångra</button><button class="btn primary" id="check" disabled>Klar!</button></div>`;
   } else {
     answers = `<div class="choices short">${task.choices.map((c, j) =>
       `<button class="choice num" data-j="${j}">${esc(c.label)}</button>`).join('')}</div>`;

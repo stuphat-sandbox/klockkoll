@@ -33,9 +33,19 @@ class HundredGrid {
     }
     container.innerHTML = `<div class="hgrid${this.onTap ? ' tappable' : ''}" role="grid">${cells.join('')}</div>`;
     this.root = container.firstElementChild;
+    // Tryck mellan två rutor räknas också: närmaste ruta väljs (rutorna är små på en telefon).
     this.handler = (e) => {
-      const b = e.target.closest('.hc');
-      if (b && this.onTap) this.onTap(+b.dataset.n);
+      if (!this.onTap) return;
+      let b = e.target.closest('.hc');
+      if (!b) {
+        const a = this.root.firstElementChild.getBoundingClientRect();
+        const z = this.root.lastElementChild.getBoundingClientRect();
+        const col = Math.floor((e.clientX - a.left) / (z.right - a.left) * 10);
+        const row = Math.floor((e.clientY - a.top) / (z.bottom - a.top) * 10);
+        if (col < 0 || col > 9 || row < 0 || row > 9) return;
+        b = this.root.children[row * 10 + col];
+      }
+      this.onTap(+b.dataset.n);
     };
     this.root.addEventListener('click', this.handler);
   }

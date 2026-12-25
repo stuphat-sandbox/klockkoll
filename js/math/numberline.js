@@ -8,7 +8,7 @@ class NumberLine {
 
   show(start, jumps, { animateFrom = null, startDelay = 0 } = {}) {
     const vals = [...new Set([start, ...jumps.map(j => j.to)])].sort((a, b) => a - b);
-    const margin = 30, minGap = 52, avail = 520;
+    const margin = 34, minGap = 62, avail = 500;
     const raw = vals.slice(1).map((v, i) => Math.sqrt(v - vals[i]));
     const total = raw.reduce((s, x) => s + x, 0) || 1;
     const gaps = raw.map(r => Math.max(minGap, r / total * avail));
@@ -44,9 +44,9 @@ class NumberLine {
       const vx = xOf.get(v).toFixed(1);
       const cls = v === start ? ' start' : v === end ? ' end' : '';
       nums += `<line class="nl-tick" x1="${vx}" y1="${Y - 7}" x2="${vx}" y2="${Y + 7}"/>
-        <text class="nl-num${cls}" x="${vx}" y="${Y + 26}">${v}</text>`;
+        <text class="nl-num${cls}" x="${vx}" y="${Y + 30}">${v}</text>`;
     });
-    this.el.innerHTML = `<svg viewBox="0 0 ${W.toFixed(0)} 124" role="img" aria-label="Tallinje">${svg}${arcs}${nums}</svg>`;
+    this.el.innerHTML = `<svg viewBox="0 0 ${W.toFixed(0)} 128" role="img" aria-label="Tallinje">${svg}${arcs}${nums}</svg>`;
     return d - startDelay;
   }
 
